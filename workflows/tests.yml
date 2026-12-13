@@ -1,0 +1,31 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt pytest
+
+      - name: Run tests
+        run: pytest -v
+        env:
+          ENVIRONMENT: development
+          # Dummy values for CI only. Never put real secrets in this file.
+          JWT_ACCESS_SECRET: ci-only-access-secret-0000000000000000000000000000000000000000
+          JWT_REFRESH_SECRET: ci-only-refresh-secret-000000000000000000000000000000000000000
+          SESSION_SECRET: ci-only-session-secret-00000000000000000000000000000000000000000
