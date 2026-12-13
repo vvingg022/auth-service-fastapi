@@ -88,6 +88,11 @@ Each user has a role (`user` or `admin`). Endpoints declare which roles may call
 
 ---
 
+### Features
+CI : GitHub Actions runs all tests on every push and pull request
+
+
+
 ## Architecture
 
 ```mermaid
